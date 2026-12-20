@@ -108,11 +108,11 @@ pause.addEventListener("click",function(){var p=loop.classList.toggle("paused");
 
 /* acompanhamentos e bebidas: a foto some sozinha se o arquivo ainda não existe */
 (function(){
-  var S=[["batata","Batata frita",14,"batata frita sequinha"],["aneis","Anéis de cebola",16,"crocantes por fora"],["refri","Refri",8,"gelado, no copo"],["suco","Suco",12,"laranja natural"],["agua","Água",6,"sem gás"],["milkshake","Milkshake",18,"chocolate"]];
+  var S=[["batata","Batata frita",14,"batata frita sequinha"],["aneis","Anéis de cebola",16,"crocantes por fora"],["refri","Refri",8,"gelado, no copo"],["suco","Suco",12,"laranja natural"],["agua","Água",6,"sem gás"],["milkshake","Milkshake",18,"de morango"]];
   var ul=document.getElementById("sides");if(!ul)return;
   S.forEach(function(s){
     var li=document.createElement("li");
-    li.innerHTML='<div class="ph2"><img src="img/sides/'+s[0]+'.webp" alt="" width="1000" height="900" loading="lazy"></div><div class="t"><b>'+s[1]+'</b><span>'+s[3]+'</span></div><em>R$ '+s[2]+'</em>';
+    li.innerHTML='<div class="ph2"><img src="img/sides/'+s[0]+'.webp" alt="" width="720" height="900" loading="lazy"></div><div class="t"><b>'+s[1]+'</b><span>'+s[3]+'</span></div><em>R$ '+s[2]+'</em>';
     var im=li.querySelector("img");im.addEventListener("error",function(){li.classList.add("noimg");im.remove()});
     ul.appendChild(li);
   });
