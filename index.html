@@ -6,6 +6,15 @@
 <title>Chapa Burgers</title>
 <meta name="claude:search" content="Site conceitual da Chapa, hamburgueria fictícia de smash burger em Copacabana, Rio de Janeiro. Mostra a casa, o cardápio com foto de cada burger e as fotos da marca, com a ondinha do calçadão de Copacabana. Não vende nada, só leva ao iFood.">
 <meta name="description" content="Chapa Burgers: smash burger de Copacabana. Calçadão interativo, cardápio e endereço. Projeto conceitual.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapa Burgers | Smash burger de Copacabana">
+<meta property="og:description" content="Amassou, virou Chapa. Veja o cardápio e peça no iFood. Projeto conceitual.">
+<meta property="og:image" content="https://lucagrj-sketch.github.io/chapa-site/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://lucagrj-sketch.github.io/chapa-site/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3A1F12">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,9 +34,13 @@
       <a class="l" href="#cardapio">Cardápio</a>
       <a class="l" href="#rua">A rua</a>
       <a class="l" href="#onde">Onde</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menu"><i></i><i></i><i></i></button>
       <a class="btn ifood-s" href="https://www.ifood.com.br/" target="_blank" rel="noopener" style="min-height:48px;padding:0 20px">Pedir no iFood</a>
     </nav>
   </div>
+<div class="drawer" id="drawer" hidden>
+  <a href="#casa">A casa</a><a href="#cardapio">Cardápio</a><a href="#rua">A rua</a><a href="#onde">Onde</a>
+</div>
 </header>
 
 <main id="topo">
@@ -80,8 +93,11 @@
       <ul class="list" id="list"></ul>
       <div class="view" id="view" aria-live="polite"></div>
     </div>
+    <h3 class="grp">Pra acompanhar</h3>
+    <ul class="sides" id="sides"></ul>
+    <h3 class="grp">Adicionais</h3>
+    <ul class="adds"><li>Bacon <b>R$ 6</b></li><li>Queijo <b>R$ 5</b></li><li>Ovo <b>R$ 4</b></li><li>Carne extra <b>R$ 10</b></li></ul>
     <a class="btn big mob-cta" href="https://www.ifood.com.br/" target="_blank" rel="noopener">Pedir no iFood</a>
-    <p class="extras">Também tem batata frita, anéis de cebola, milkshake e adicionais de bacon, queijo e ovo.</p>
   </div>
 </section>
 
