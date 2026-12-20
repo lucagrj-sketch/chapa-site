@@ -9,3 +9,9 @@ HTML, CSS e JavaScript puros, sem build. Abra `index.html` ou publique no GitHub
 - Jogo de amassar o burger na chapa
 - Cardápio interativo, passeio de fotos arrastável e modo dia e noite
 - Não vende nada: o único botão de pedido leva ao iFood
+
+## Fotos dos burgers
+
+Coloque as fotos limpas em `img/burgers/`, uma por burger, em JPG 5:4 (por exemplo 1500x1200):
+`classico.jpg`, `fala.jpg`, `crocante.jpg`, `frango.jpg`, `verde.jpg`, `copacabana.jpg`.
+Quando o arquivo existe, o cardápio já usa a foto. Sem o arquivo, mostra a imagem provisória.
