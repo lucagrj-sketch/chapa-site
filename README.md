@@ -12,6 +12,6 @@ HTML, CSS e JavaScript puros, sem build. Abra `index.html` ou publique no GitHub
 
 ## Fotos dos burgers
 
-Coloque as fotos limpas em `img/burgers/`, uma por burger, em JPG quadrado (por exemplo 1100x1100):
+Coloque as cutouts .webp em img/burgers quadrado (por exemplo 1100x1100):
 `classico.jpg`, `fala.jpg`, `crocante.jpg`, `frango.jpg`, `verde.jpg`, `copacabana.jpg`.
 Quando o arquivo existe, o cardápio já usa a foto. Sem o arquivo, mostra a imagem provisória.
