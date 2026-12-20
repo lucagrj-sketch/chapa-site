@@ -75,12 +75,12 @@ function css(n){return getComputedStyle(root).getPropertyValue(n)}
 
 /* cardápio: cada burger com a sua foto limpa em img/burgers/<id>.jpg; enquanto ela não existe, mostra a imagem de apoio */
 var ITEMS=[
- {id:"classico",n:"Chapa Clássico",d:"smash duplo, queijo e picles",p:28,fb:"classico.jpg",alt:"Smash duplo com queijo e picles no pão brioche"},
- {id:"fala",n:"Fala, Chapa",d:"bacon, cebola e coalho",p:34,fb:"fala.jpg",alt:"Hambúrguer de pão escuro carimbado com bacon, cebola e coalho"},
- {id:"crocante",n:"Crocante",d:"frango empanado e maionese",p:30,t:"t-crocante.jpg",alt:"Burger de frango empanado com maionese"},
- {id:"frango",n:"Frango Mostarda",d:"frango grelhado e mostarda",p:30,t:"t-frango.jpg",alt:"Burger de frango grelhado com mostarda"},
- {id:"verde",n:"Chapa Verde",d:"feijão preto e cogumelos",p:30,t:"t-verde.jpg",alt:"Burger vegetariano de feijão preto e cogumelos"},
- {id:"copacabana",n:"Copacabana",d:"coalho e banana da terra",p:32,fb:"copacabana.jpg",alt:"Burger com queijo coalho e banana da terra"}
+ {id:"classico",n:"Chapa Clássico",d:"smash duplo, queijo e picles",p:28,alt:"Smash duplo com queijo e picles no pão brioche"},
+ {id:"fala",n:"Fala, Chapa",d:"bacon, cebola e coalho",p:34,alt:"Hambúrguer de pão escuro com bacon, cebola e coalho"},
+ {id:"crocante",n:"Crocante",d:"frango empanado e maionese",p:30,alt:"Burger de frango empanado com maionese"},
+ {id:"frango",n:"Frango Mostarda",d:"frango grelhado e mostarda",p:30,alt:"Burger de frango grelhado com mostarda no pão amarelo"},
+ {id:"verde",n:"Chapa Verde",d:"feijão preto e cogumelos",p:30,alt:"Burger vegetariano de feijão preto com rúcula"},
+ {id:"copacabana",n:"Copacabana",d:"coalho e banana da terra",p:32,alt:"Burger com queijo coalho e banana da terra"}
 ];
 var list=$("#list"),view=$("#view");
 ITEMS.forEach(function(it){
@@ -88,13 +88,8 @@ ITEMS.forEach(function(it){
   li.innerHTML='<button class="row" type="button" aria-pressed="false"><span><h3>'+it.n+'</h3><span class="d">'+it.d+'</span></span><span class="p">R$ '+it.p+'</span></button>';
   list.appendChild(li);
   var slide=document.createElement("div");slide.className="slide";
-  if(it.fb){slide.innerHTML='<img src="img/'+it.fb+'" alt="" loading="lazy">'}
-  else{slide.innerHTML='<div class="mini"><img src="img/'+it.t+'" alt="" loading="lazy"></div>'}
-  var ph=new Image();ph.className="photo";ph.alt=it.alt;ph.decoding="async";
-  ph.onload=function(){ph.classList.add("ok")};
-  ph.src="img/burgers/"+it.id+".jpg";
-  slide.appendChild(ph);view.appendChild(slide);
-  it.el=slide;it.btn=li.firstChild;
+  var im=new Image();im.src="img/burgers/"+it.id+".webp";im.alt=it.alt;im.decoding="async";slide.appendChild(im);
+  view.appendChild(slide);it.el=slide;it.btn=li.firstChild;
 });
 ITEMS.forEach(function(it){
   it.sel=function(){ITEMS.forEach(function(o){o.el.classList.toggle("on",o===it);o.btn.setAttribute("aria-pressed",String(o===it))})};

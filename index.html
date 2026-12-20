@@ -19,8 +19,8 @@
   <div class="wrap">
     <a class="brand" href="#topo" aria-label="Chapa, início"><img src="img/selo.svg" alt="" width="48" height="48"><span>Chapa Burgers</span></a>
     <nav class="nav" aria-label="Principal">
-      <a class="l" href="#cardapio">Cardápio</a>
       <a class="l" href="#casa">A casa</a>
+      <a class="l" href="#cardapio">Cardápio</a>
       <a class="l" href="#rua">A rua</a>
       <a class="l" href="#onde">Onde</a>
       <button class="mode" type="button" id="mode" aria-pressed="false">Dia <span class="knob" aria-hidden="true"></span> Noite</button>
@@ -34,12 +34,12 @@
 <section class="hero" id="hero" aria-labelledby="h1">
   <img class="giant" src="img/palavra-ketchup.svg" alt="" aria-hidden="true" width="864" height="200">
   <div class="stage" id="stage" aria-hidden="true">
-    <img class="b" data-i="0" src="img/burgers/hero-classico.jpg" alt="" width="960" height="1200">
-    <img class="b" data-i="1" src="img/burgers/hero-fala.jpg" alt="" width="960" height="1200" loading="lazy">
-    <img class="b" data-i="2" src="img/burgers/hero-crocante.jpg" alt="" width="960" height="1200" loading="lazy">
-    <img class="b" data-i="3" src="img/burgers/hero-frango.jpg" alt="" width="960" height="1200" loading="lazy">
-    <img class="b" data-i="4" src="img/burgers/hero-verde.jpg" alt="" width="960" height="1200" loading="lazy">
-    <img class="b" data-i="5" src="img/burgers/hero-copacabana.jpg" alt="" width="960" height="1200" loading="lazy">
+    <img class="b" data-i="0" src="img/burgers/classico.webp" alt="" width="1000" height="900">
+    <img class="b" data-i="1" src="img/burgers/fala.webp" alt="" width="1000" height="900" loading="lazy">
+    <img class="b" data-i="2" src="img/burgers/crocante.webp" alt="" width="1000" height="900" loading="lazy">
+    <img class="b" data-i="3" src="img/burgers/frango.webp" alt="" width="1000" height="900" loading="lazy">
+    <img class="b" data-i="4" src="img/burgers/verde.webp" alt="" width="1000" height="900" loading="lazy">
+    <img class="b" data-i="5" src="img/burgers/copacabana.webp" alt="" width="1000" height="900" loading="lazy">
   </div>
   <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
     <defs><path id="circ" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
@@ -51,8 +51,8 @@
     <h1 id="h1"><span>Smash</span> <span>burger</span> <span>de</span> <span>Copacabana</span></h1>
     <p>Carne amassada na chapa, pão tostado e o calçadão na porta.</p>
     <div class="acts">
-      <a class="btn" href="#cardapio">Ver o cardápio</a>
-      <a class="btn ghost" href="https://www.ifood.com.br/" target="_blank" rel="noopener">Pedir no iFood</a>
+      <a class="btn big" href="https://www.ifood.com.br/" target="_blank" rel="noopener">Pedir no iFood</a>
+      <a class="btn big cream" href="#cardapio">Ver o cardápio</a>
     </div>
   </div>
   <ol class="pick" id="pick" aria-label="Burgers da Chapa"></ol>
@@ -65,18 +65,6 @@
   </div>
 </div>
 
-<section class="menu" id="cardapio" aria-labelledby="h-menu">
-  <div class="wrap">
-    <h2 id="h-menu">O que sai da chapa</h2>
-    <p class="sub">Seis burgers. Passa o mouse ou toca em um para ver de perto.</p>
-    <div class="grid">
-      <ul class="list" id="list"></ul>
-      <div class="view" id="view" aria-live="polite"></div>
-    </div>
-    <p class="extras">Também tem batata frita, anéis de cebola, milkshake e adicionais de bacon, queijo e ovo.</p>
-  </div>
-</section>
-
 <section class="casa" id="casa" aria-labelledby="h-casa">
   <div class="wrap grid">
     <div>
@@ -86,6 +74,18 @@
       <p>Aqui ninguém precisa de explicação. Chegou com fome, fala.</p>
     </div>
     <div class="ph"><img src="img/batata.jpg" alt="Batata frita na embalagem da Chapa ao lado de um burger embrulhado, sobre fundo vermelho" width="1600" height="1280" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="menu" id="cardapio" aria-labelledby="h-menu">
+  <div class="wrap">
+    <h2 id="h-menu">O que sai da chapa</h2>
+    <p class="sub">Seis burgers. Passa o mouse ou toca em um para ver de perto.</p>
+    <div class="grid">
+      <ul class="list" id="list"></ul>
+      <div class="view" id="view" aria-live="polite"></div>
+    </div>
+    <p class="extras">Também tem batata frita, anéis de cebola, milkshake e adicionais de bacon, queijo e ovo.</p>
   </div>
 </section>
 
