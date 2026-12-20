@@ -277,13 +277,13 @@ a{color:inherit}
 .hero{border-bottom:0!important}
 .drip{position:relative;height:0;z-index:4;pointer-events:none}
 .drip i{position:absolute;left:0;right:0;top:-2px;height:110px;background:url(img/ketchup.svg) 0 0/720px 110px repeat-x;transform-origin:top;animation:escorre 2.6s .5s cubic-bezier(.3,.6,.2,1) both}
-@keyframes escorre{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes escorre{from{clip-path:inset(0 0 88% 0)}to{clip-path:inset(0 0 0 0)}}
 @media (max-width:700px){.drip i{height:73px;background-size:480px 73px}.casa{padding-top:84px!important}}
 @media (prefers-reduced-motion:reduce){.drip i{animation:none}}
 
 /* mostarda escorrendo */
-.drip.y i{background-image:url(img/mostarda.svg);top:-1px;animation:none;transform:scaleY(.25)}
+.drip.y i{background-image:url(img/mostarda.svg);top:-1px;animation:none;clip-path:inset(0 0 88% 0)}
 .drip.y.on i{animation:escorre 2.6s .1s cubic-bezier(.3,.6,.2,1) both}
 .menu{padding-top:150px!important}
 @media (max-width:700px){.menu{padding-top:96px!important}}
-@media (prefers-reduced-motion:reduce){.drip.y i{transform:none}.drip.y.on i{animation:none}}
+@media (prefers-reduced-motion:reduce){.drip.y i{clip-path:none}.drip.y.on i{animation:none}}
