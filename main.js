@@ -44,7 +44,7 @@ function css(n){return getComputedStyle(root).getPropertyValue(n)}
 /* hero: vitrine dos seis burgers, avança sozinha */
 (function(){
   var data=[["Chapa Clássico",28],["Fala, Chapa",34],["Crocante",30],["Frango Mostarda",30],["Chapa Verde",30],["Copacabana",32]];
-  var pick=$("#pick"),imgs=[].slice.call(document.querySelectorAll("#stage .b")),btns=[],cur=0,timer=0,T=4000;
+  var pick=$("#pick"),imgs=[].slice.call(document.querySelectorAll("#stage .b")),btns=[],cur=0,timer=0,T=2800;
   data.forEach(function(d,i){
     var li=document.createElement("li");
     li.innerHTML='<button type="button"><i>0'+(i+1)+'</i><b>'+d[0]+'</b><em>R$ '+d[1]+'</em></button>';
