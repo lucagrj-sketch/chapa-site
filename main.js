@@ -125,3 +125,5 @@ pause.addEventListener("click",function(){var p=loop.classList.toggle("paused");
   d.addEventListener("click",function(e){if(e.target.tagName==="A")set(false)});
   addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
 })();
+
+;(function(){var d=document.querySelector('.drip.y');if(!d)return;if(!('IntersectionObserver' in window)){d.classList.add('on');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){d.classList.add('on');o.disconnect()}},{rootMargin:'0px 0px -10% 0px'});o.observe(d)})();

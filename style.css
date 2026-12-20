@@ -116,7 +116,7 @@ a{color:inherit}
 @media (max-width:900px){.menu{padding:64px 0 72px}.menu .grid{grid-template-columns:1fr;gap:36px}.view{position:relative;top:0;order:-1}}
 
 /* casa */
-.casa{background:var(--most);color:var(--pao);padding:96px 0 104px;border-bottom:2px solid var(--pao)}
+.casa{background:var(--most);color:var(--pao);padding:96px 0 104px}
 .casa .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
 .casa h2{font-size:clamp(38px,5vw,68px);margin-bottom:28px}
 .casa p{max-width:28em;margin-bottom:18px}
@@ -280,3 +280,10 @@ a{color:inherit}
 @keyframes escorre{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @media (max-width:700px){.drip i{height:73px;background-size:480px 73px}.casa{padding-top:84px!important}}
 @media (prefers-reduced-motion:reduce){.drip i{animation:none}}
+
+/* mostarda escorrendo */
+.drip.y i{background-image:url(img/mostarda.svg);top:-1px;animation:none;transform:scaleY(.25)}
+.drip.y.on i{animation:escorre 2.6s .1s cubic-bezier(.3,.6,.2,1) both}
+.menu{padding-top:150px!important}
+@media (max-width:700px){.menu{padding-top:96px!important}}
+@media (prefers-reduced-motion:reduce){.drip.y i{transform:none}.drip.y.on i{animation:none}}
