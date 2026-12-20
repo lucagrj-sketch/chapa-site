@@ -40,6 +40,39 @@ function css(n){return getComputedStyle(root).getPropertyValue(n)}
   size();
 })();
 
+
+/* hero: vitrine dos seis burgers, avança sozinha */
+(function(){
+  var data=[["Chapa Clássico",28],["Fala, Chapa",34],["Crocante",30],["Frango Mostarda",30],["Chapa Verde",30],["Copacabana",32]];
+  var pick=$("#pick"),imgs=[].slice.call(document.querySelectorAll("#stage .b")),btns=[],cur=0,timer=0,T=4000;
+  data.forEach(function(d,i){
+    var li=document.createElement("li");
+    li.innerHTML='<button type="button"><i>0'+(i+1)+'</i><b>'+d[0]+'</b><em>R$ '+d[1]+'</em></button>';
+    pick.appendChild(li);btns.push(li.firstChild);
+    li.firstChild.addEventListener("click",function(){go(i,true)});
+  });
+  pick.style.setProperty("--t",T+"ms");
+  function go(n,manual){
+    var prev=cur;cur=n;
+    imgs.forEach(function(im,i){
+      im.classList.toggle("on",i===n);
+      im.classList.toggle("out",i===prev&&i!==n);
+    });
+    btns.forEach(function(b,i){
+      if(i===n){b.removeAttribute("aria-current");void b.offsetWidth;b.setAttribute("aria-current","true")}else b.removeAttribute("aria-current");
+    });
+    if(manual)restart();
+  }
+  function next(){go((cur+1)%data.length)}
+  function restart(){clearInterval(timer);if(!reduce&&!held)timer=setInterval(next,T)}
+  var held=false;
+  var hero=$("#hero");
+  hero.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){held=true;clearInterval(timer);pick.classList.add("hold")}});
+  hero.addEventListener("pointerleave",function(){held=false;pick.classList.remove("hold");restart();go(cur)});
+  if(reduce)pick.classList.add("static");
+  go(0);restart();
+})();
+
 /* cardápio: cada burger com a sua foto limpa em img/burgers/<id>.jpg; enquanto ela não existe, mostra a imagem de apoio */
 var ITEMS=[
  {id:"classico",n:"Chapa Clássico",d:"smash duplo, queijo e picles",p:28,fb:"classico.jpg",alt:"Smash duplo com queijo e picles no pão brioche"},
