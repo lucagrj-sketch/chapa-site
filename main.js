@@ -83,11 +83,11 @@ var ITEMS=[
 var list=$("#list"),view=$("#view");
 ITEMS.forEach(function(it){
   var li=document.createElement("li");
-  li.innerHTML='<button class="row" type="button" aria-pressed="false"><img class="th" src="img/burgers/'+it.id+'.webp" alt="" width="200" height="180" loading="lazy"><span><h3>'+it.n+'</h3><span class="d">'+it.d+'</span></span><span class="p">R$ '+it.p+'</span></button>';
+  li.innerHTML='<button class="row" type="button" aria-pressed="false"><span><h3>'+it.n+'</h3><span class="d">'+it.d+'</span></span><span class="p">R$ '+it.p+'</span></button>';
   list.appendChild(li);
   var slide=document.createElement("div");slide.className="slide";
   var im=new Image();im.src="img/burgers/"+it.id+".webp";im.alt=it.alt;im.decoding="async";slide.appendChild(im);
-  view.appendChild(slide);it.el=slide;it.btn=li.firstChild;
+  var cap=document.createElement("div");cap.className="cap";cap.innerHTML="<b>"+it.n+"</b><span>R$ "+it.p+"</span>";slide.appendChild(cap);view.appendChild(slide);it.el=slide;it.btn=li.firstChild;
 });
 ITEMS.forEach(function(it){
   it.sel=function(){ITEMS.forEach(function(o){o.el.classList.toggle("on",o===it);o.btn.setAttribute("aria-pressed",String(o===it))})};
