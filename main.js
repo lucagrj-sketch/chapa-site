@@ -37,7 +37,7 @@ function css(n){return getComputedStyle(root).getPropertyValue(n)}
 /* hero: vitrine dos seis burgers, avança sozinha */
 (function(){
   var data=[["Chapa Clássico",28],["Fala, Chapa",34],["Crocante",30],["Frango Mostarda",30],["Chapa Verde",30],["Copacabana",32]];
-  var pick=$("#pick"),imgs=[].slice.call(document.querySelectorAll("#stage .b")),btns=[],cur=0,timer=0,T=2800;
+  var pick=$("#pick"),imgs=[].slice.call(document.querySelectorAll("#stage .b")),btns=[],cur=0,timer=0,T=1900;
   data.forEach(function(d,i){
     var li=document.createElement("li");
     li.innerHTML='<button type="button"><i>0'+(i+1)+'</i><b>'+d[0]+'</b><em>R$ '+d[1]+'</em></button>';
@@ -65,7 +65,7 @@ function css(n){return getComputedStyle(root).getPropertyValue(n)}
   if(reduce)pick.classList.add("static");
   go(0);
   var started=false;
-  function begin(){if(started)return;started=true;clearInterval(timer);if(!reduce&&!held)timer=setTimeout(function(){next();restart()},2200)}
+  function begin(){if(started)return;started=true;clearInterval(timer);if(!reduce&&!held)timer=setTimeout(function(){next();restart()},1700)}
   var pend=imgs.filter(function(im){return !im.complete}).length;
   if(!pend)begin();else imgs.forEach(function(im){im.addEventListener("load",function(){if(--pend<=0)begin()});im.addEventListener("error",function(){if(--pend<=0)begin()})});
   window.addEventListener("load",begin);

@@ -29,14 +29,14 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:2px solid var(--ink);transition:background .5s ease}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.02em}
-.brand img{width:48px;height:48px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.brand:hover img{transform:rotate(180deg) scale(1.06)}
+.brand .selo{width:48px;height:48px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover .selo{transform:rotate(180deg) scale(1.06)}
 .nav{display:flex;align-items:center;gap:26px}
 .nav a.l{position:relative;text-decoration:none;font-weight:500;padding:12px 0}
 .nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--ket);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
 .nav a.l:hover::after{transform:scaleX(1)}
 @media (max-width:900px){.nav a.l{display:none}}
-@media (max-width:520px){.nav .ifood-s{min-height:44px!important;padding:0 16px!important;font-size:16px}.brand span{font-size:18px}.top .wrap{height:64px}.brand img{width:40px;height:40px}}
+@media (max-width:520px){.nav .ifood-s{min-height:44px!important;padding:0 16px!important;font-size:16px}.brand span{font-size:18px}.top .wrap{height:64px}.brand .selo{width:40px;height:40px}}
 @media (max-width:350px){.brand span{display:none}}
 
 /* hero */
@@ -213,3 +213,7 @@ a{color:inherit}
   .onde .acts{flex-direction:column}
   .onde .acts .btn{width:100%;min-height:56px}
 }
+
+.brand .word{height:26px;width:auto;transition:transform .25s ease}
+.brand:hover .word{transform:translateY(-2px)}
+@media (max-width:520px){.brand .word{height:24px}.brand span{display:none}}
