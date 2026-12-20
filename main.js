@@ -64,13 +64,18 @@ function css(n){return getComputedStyle(root).getPropertyValue(n)}
     if(manual)restart();
   }
   function next(){go((cur+1)%data.length)}
-  function restart(){clearInterval(timer);if(!reduce&&!held)timer=setInterval(next,T)}
+  function restart(){clearInterval(timer);clearTimeout(timer);if(!reduce&&!held)timer=setInterval(next,T)}
   var held=false;
   var hero=$("#hero");
   hero.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){held=true;clearInterval(timer);pick.classList.add("hold")}});
   hero.addEventListener("pointerleave",function(){held=false;pick.classList.remove("hold");restart();go(cur)});
   if(reduce)pick.classList.add("static");
-  go(0);restart();
+  go(0);
+  var started=false;
+  function begin(){if(started)return;started=true;clearInterval(timer);if(!reduce&&!held)timer=setTimeout(function(){next();restart()},2200)}
+  var pend=imgs.filter(function(im){return !im.complete}).length;
+  if(!pend)begin();else imgs.forEach(function(im){im.addEventListener("load",function(){if(--pend<=0)begin()});im.addEventListener("error",function(){if(--pend<=0)begin()})});
+  window.addEventListener("load",begin);
 })();
 
 /* cardápio: cada burger com a sua foto limpa em img/burgers/<id>.jpg; enquanto ela não existe, mostra a imagem de apoio */
