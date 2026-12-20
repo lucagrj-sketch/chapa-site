@@ -4,12 +4,6 @@ var $=function(s,r){return (r||document).querySelector(s)};
 var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var root=document.documentElement;
 
-/* tema dia / noite */
-var modeBtn=$("#mode");
-function setTheme(t){root.setAttribute("data-theme",t);modeBtn.setAttribute("aria-pressed",String(t==="noite"));try{localStorage.setItem("chapa-tema",t)}catch(e){}document.dispatchEvent(new Event("themechange"))}
-try{var saved=localStorage.getItem("chapa-tema");if(saved)setTheme(saved)}catch(e){}
-modeBtn.addEventListener("click",function(){setTheme(root.getAttribute("data-theme")==="noite"?"dia":"noite")});
-
 /* calçadão do rodapé: só desenho, sem reagir ao mouse */
 function hex(h){h=h.trim().replace("#","");return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function css(n){return getComputedStyle(root).getPropertyValue(n)}
@@ -36,8 +30,7 @@ function css(n){return getComputedStyle(root).getPropertyValue(n)}
   }
   if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(canvas);
   window.addEventListener("resize",size);
-  document.addEventListener("themechange",function(){colors();draw(performance.now())});
-  size();
+    size();
 })();
 
 
