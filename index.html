@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapa Burgers</title>
+<meta name="claude:search" content="Site conceitual da Chapa, hamburgueria fictícia de smash burger em Copacabana, Rio de Janeiro. Um calçadão de pedra portuguesa que reage ao mouse, um jogo de amassar o burger, cardápio interativo, passeio de fotos e modo dia e noite. Não vende nada, só leva ao iFood.">
+<meta name="description" content="Chapa Burgers: smash burger de Copacabana. Calçadão interativo, cardápio e endereço. Projeto conceitual.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#cardapio">Pular para o cardápio</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Chapa, início"><img src="img/selo.svg" alt="" width="48" height="48"><span>Chapa Burgers</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a class="l" href="#amassa">Amassa</a>
+      <a class="l" href="#cardapio">Cardápio</a>
+      <a class="l" href="#rua">A rua</a>
+      <a class="l" href="#onde">Onde</a>
+      <button class="mode" type="button" id="mode" aria-pressed="false">Dia <span class="knob" aria-hidden="true"></span> Noite</button>
+      <a class="btn ifood-s" href="https://www.ifood.com.br/" target="_blank" rel="noopener" style="min-height:48px;padding:0 20px">Pedir no iFood</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+<section class="hero" id="hero" aria-labelledby="h1">
+  <canvas id="c-hero" aria-hidden="true"></canvas>
+  <div class="placa">
+    <div class="logo">
+      <img class="selo" src="img/selo.svg" alt="" width="64" height="64">
+      <img class="pal pal-d" src="img/palavra-marrom.svg" alt="CHAPA" height="54">
+      <img class="pal pal-n" src="img/palavra-creme.svg" alt="" height="54">
+    </div>
+    <h1 id="h1"><span>Smash</span> <span>burger</span> <span>de</span> <span><em>Copacabana</em></span></h1>
+    <p>Carne amassada na chapa, pão tostado e o calçadão na porta. Fala, Chapa.</p>
+    <div class="acts">
+      <a class="btn" href="#cardapio">Ver o cardápio</a>
+      <a class="btn alt" href="https://www.ifood.com.br/" target="_blank" rel="noopener">Pedir no iFood</a>
+    </div>
+  </div>
+  <div class="hint" id="hint">Passa o mouse no calçadão. Clica pra fazer onda.</div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="tr">
+    <span>Fala, Chapa.</span><span>Amassou, virou Chapa</span><span>Copacabana</span><span>Fala, Chapa.</span><span>Amassou, virou Chapa</span><span>Copacabana</span>
+    <span>Fala, Chapa.</span><span>Amassou, virou Chapa</span><span>Copacabana</span><span>Fala, Chapa.</span><span>Amassou, virou Chapa</span><span>Copacabana</span>
+  </div>
+</div>
+
+<section class="amassa" id="amassa" aria-labelledby="h-amassa">
+  <div class="wrap grid">
+    <div>
+      <h2 id="h-amassa">Aqui a carne leva um amassão</h2>
+      <p>É o que faz a borda ficar crocante e o sabor ficar forte. Segura o botão e amassa você mesmo.</p>
+      <div class="count"><b id="n">0</b><span id="msg">bolinhas amassadas. Bora?</span></div>
+    </div>
+    <div class="stage" id="stage">
+      <svg id="scene" viewBox="0 0 400 300" role="img" aria-label="Uma bolinha de carne sobre a chapa e a prensa descendo para amassar">
+        <defs>
+          <linearGradient id="gchapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5a5a"/><stop offset="1" stop-color="#1f1f1f"/></linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="#FFF1D6"/>
+        <path d="M0 232 Q50 214 100 232 T200 232 T300 232 T400 232" fill="none" stroke="#D7261E" stroke-width="8" opacity=".25"/>
+        <rect x="30" y="218" width="340" height="44" rx="10" fill="url(#gchapa)"/>
+        <rect x="30" y="218" width="340" height="7" rx="3" fill="#8a8a8a"/>
+        <rect x="60" y="262" width="26" height="22" fill="#3A1F12"/><rect x="314" y="262" width="26" height="22" fill="#3A1F12"/>
+        <g class="steam" transform="translate(200 120)"><path d="M-30 0q-8-14 0-24t0-22"/><path d="M0 0q-8-14 0-24t0-22"/><path d="M30 0q-8-14 0-24t0-22"/></g>
+        <path id="patty" fill="#7a3b1f" stroke="#3A1F12" stroke-width="4" stroke-linejoin="round"/>
+        <g id="press">
+          <rect x="110" y="0" width="180" height="20" rx="8" fill="#F2B705" stroke="#3A1F12" stroke-width="4"/>
+          <rect x="190" y="-70" width="20" height="72" fill="#D7261E" stroke="#3A1F12" stroke-width="4"/>
+          <rect x="165" y="-92" width="70" height="26" rx="13" fill="#D7261E" stroke="#3A1F12" stroke-width="4"/>
+        </g>
+      </svg>
+      <button class="go" type="button" id="go">Segura pra amassar</button>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="cardapio" aria-labelledby="h-menu">
+  <div class="wrap">
+    <h2 id="h-menu">O que sai da chapa</h2>
+    <p class="sub">Seis burgers. Passa o mouse ou toca em um para ver de perto.</p>
+    <div class="grid">
+      <ul class="list" id="list"></ul>
+      <div class="view" id="view" aria-live="polite"></div>
+    </div>
+    <p class="extras">Também tem batata frita, anéis de cebola, milkshake e adicionais de bacon, queijo e ovo.</p>
+  </div>
+</section>
+
+<section class="rua" id="rua" aria-labelledby="h-rua">
+  <div class="wrap">
+    <h2 id="h-rua">A Chapa na rua</h2>
+    <p class="sub">Arrasta para o lado e anda pelo calçadão. O selo rola junto.</p>
+  </div>
+  <div class="walk" id="walk" tabindex="0" aria-label="Fotos da Chapa, role para o lado">
+    <figure><img src="img/camisa.jpg" alt="Atendente de camisa amarela entregando um burger embrulhado" width="900" height="1125" loading="lazy"></figure>
+    <figure class="wide"><img src="img/batata.jpg" alt="Batata frita na embalagem da Chapa ao lado de um burger embrulhado" width="1600" height="1280" loading="lazy"></figure>
+    <figure><img src="img/avental.jpg" alt="Avental creme da Chapa com faixa de ondinhas vermelhas" width="800" height="1000" loading="lazy"></figure>
+    <figure><img src="img/copo.jpg" alt="Copo vermelho da Chapa com a palavra repetida" width="800" height="1000" loading="lazy"></figure>
+    <figure><img src="img/sacola.jpg" alt="Sacola de papel da Chapa com o selo" width="800" height="1000" loading="lazy"></figure>
+    <figure><img src="img/placa.jpg" alt="Placa da fachada da Chapa" width="1000" height="1250" loading="lazy"></figure>
+  </div>
+  <div class="strip" id="strip">
+    <canvas id="c-strip" aria-hidden="true"></canvas>
+    <div class="roll" id="roll"><img src="img/selo-mostarda.svg" alt="" width="84" height="84"></div>
+  </div>
+</section>
+
+<section class="onde" id="onde" aria-labelledby="h-onde">
+  <div class="wrap grid">
+    <div>
+      <h2 id="h-onde">Fala aqui, em Copacabana</h2>
+      <p class="addr">Copacabana, Rio de Janeiro</p>
+      <ul class="hrs">
+        <li><span>Segunda a quinta</span><b data-assumed>12h às 23h</b></li>
+        <li><span>Sexta e sábado</span><b data-assumed>12h à 1h</b></li>
+        <li><span>Domingo</span><b data-assumed>12h às 22h</b></li>
+      </ul>
+      <div class="acts">
+        <a class="btn" href="https://www.ifood.com.br/" target="_blank" rel="noopener">Pedir no iFood</a>
+        <a class="btn alt" href="#cardapio">Ver o cardápio</a>
+      </div>
+    </div>
+    <div class="ph"><img src="img/levar.jpg" alt="Cliente saindo com a sacola da Chapa pelo calçadão" width="900" height="1125" loading="lazy"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <canvas id="c-foot" aria-hidden="true"></canvas>
+  <div class="in">
+    <img class="pal" src="img/palavra-creme.svg" alt="CHAPA" width="220" height="50">
+    <p>Projeto conceitual, marca fictícia. As imagens foram geradas com IA. O botão do iFood leva à página inicial do app, porque a Chapa não existe de verdade.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
